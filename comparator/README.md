@@ -1,0 +1,4 @@
+# Palomar Comparator Spec & Verification Replay (`comparator/`)
+
+- [`llama_cpp_codecert.json`](llama_cpp_codecert.json) mirrors the root [`../comparator.json`](../comparator.json) (`palomar-comparator-v1`, `lake_dir = "lean"`, `39` curated headline theorems across `Challenge.lean` and `LlamaCppCodeCert.lean`: `27` positive/Dual-Pillar soundness & master theorems + `12` `BugInjection/` disproofs, axioms strictly `<= {propext}`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorryAx`, `0` `native_decide`).
+- [`verify_all.py`](verify_all.py) replays the full end-to-end verification pipeline (`--strict`): upstream & `ConstellationCore v1.2.0` SHA-256 pins, Lean `4.37.0` build + `VerifyAxioms` + `EmitGoldenVectors` determinism, `12/12` `neg/` rejections, `144/144` live C11+C++20 ASan+UBSan parity + `12/12` clean unmodified witnesses, Anti-Goodhart Dual TCB boundary (`< 2.0%`), and `12/12` hard-negative controls.

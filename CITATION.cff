@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use LlamaCppCodeCert or its BugInjection disproof and C++20 ASan+UBSan parity suite, please cite it as below."
+title: "LlamaCppCodeCert: Pure-Init Lean 4.37.0 & C++20 ASan/UBSan Real-Code Formal Verification Suite for ggml-org/llama.cpp"
+version: "1.0.0"
+date-released: "2026-12-22"
+license:
+  - "MIT"
+  - "CC0-1.0"
+  - "CC-BY-4.0"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "llama.cpp"
+  - "GGUF"
+  - "GGML"
+  - "C++20"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "AddressSanitizer"
+  - "UndefinedBehaviorSanitizer"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal verification
+  and non-vacuity disproof campaign targeting ggml-org/llama.cpp (commit
+  5ceda6dfc410503d493fb303e9ddb72e0b4ef6f5, MIT) across twelve memory-safety and integer-overflow
+  invariants (L01-L12) spanning GGUF binary parsing, GGML 4D tensor shape/stride/quantization
+  guards, GGML-RPC framing and DAG validation, vocabulary bounds, and mmap alignment. First C++20
+  Hexa-Lingual T2 campaign and first downstream consumer of ConstellationCore v1.2.0 Pillar 6
+  (ByteSec) and Pillar 7 (AbstractEqSat), establishing 89 audited project-owned public theorems
+  (59 zero-axiom [], 30 [propext], 0 Classical.choice, 0 Quot.sound) plus 130 vendored canon
+  theorems (219 public theorems total), 32 anonymous Challenge.lean restatements with 39
+  #guard_msgs axiom pins replayed across 5/5 independent Lean 4 kernels, 12/12 failing negative
+  controls, 144/144 live C11+C++20 ASan+UBSan differential parity vectors (r = 1.0, 0 sanitizer
+  errors, zero_day_auto_embargo_triggered = false), 12/12 isolated TempDir CVE-reintroduction
+  kills (live_repo_unchanged = true), and an Anti-Goodhart Dual TCB Tier-1 specification boundary
+  of 0.4343% (27 / 6,217 project-owned LOC; 0.3054% across 8,842 full-repo LOC including 2,625
+  LOC vendored canon). Independent research by Jordan D. Endres with AI verification assistance
+  from Gemini 4 Neon xHigh; not affiliated with, endorsed by, sponsored by, or officially
+  connected to ggml-org, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature /
+  Nature Portfolio.

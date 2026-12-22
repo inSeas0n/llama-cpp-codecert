@@ -1,0 +1,277 @@
+{
+  "schema_version": "1.0.0",
+  "upstream_repo": "https://github.com/ggml-org/llama.cpp",
+  "upstream_commit": "5ceda6dfc410503d493fb303e9ddb72e0b4ef6f5",
+  "patch_cwd": "third_party/llama.cpp",
+  "verifier_cwd": ".",
+  "timeout_sec": 120,
+  "copy_ignore": [
+    ".github",
+    ".lake",
+    ".devops",
+    ".gemini",
+    ".pi",
+    "assets",
+    "neg",
+    "build",
+    "models",
+    "ui",
+    "media",
+    "docs",
+    "tests",
+    "examples",
+    "conversion",
+    "gguf-py",
+    "benches",
+    "pocs",
+    "app",
+    "ci",
+    "grammars",
+    "skills",
+    "vendor",
+    "scripts",
+    "tools"
+  ],
+  "cases": [
+    {
+      "case_id": "L01",
+      "id": "L01",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "target_file": "ggml/src/gguf.cpp",
+      "description": "Revert GGUF header n_tensors SIZE_MAX/sizeof(gguf_tensor_info) overflow ceiling (gguf.cpp:508)",
+      "patch": "patches/cve_reintro_L01.diff",
+      "patch_sha256": "f1b4576effa9ab6218559d3eb30156aa8f39a12b718d636b024561f305b800ea",
+      "verifier_cmd": [
+        "python",
+        "harness/run_wsl_witness.py",
+        "--mode",
+        "cve-witness",
+        "--invariant",
+        "L01"
+      ],
+      "lean_disproof_theorem": "LlamaCppCodeCert.BugInjection.L01.l01_buggy_violates_spec",
+      "expected_witness_token": "WITNESS_L01_GGUF_HEADER_NTENSORS_OVERFLOW"
+    },
+    {
+      "case_id": "L02",
+      "id": "L02",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "target_file": "ggml/src/gguf.cpp",
+      "description": "Revert gguf_reader::read(std::string&) remaining-bytes OOB pre-allocation check (gguf.cpp:334)",
+      "patch": "patches/cve_reintro_L02.diff",
+      "patch_sha256": "c31d93f0c38824c2fef2517648e006e70be3025e7743b13083a57bd38cdf0bea",
+      "verifier_cmd": [
+        "python",
+        "harness/run_wsl_witness.py",
+        "--mode",
+        "cve-witness",
+        "--invariant",
+        "L02"
+      ],
+      "lean_disproof_theorem": "LlamaCppCodeCert.BugInjection.L02.l02_buggy_violates_spec",
+      "expected_witness_token": "WITNESS_L02_GGUF_STR_OOB_REMAIN"
+    },
+    {
+      "case_id": "L03",
+      "id": "L03",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "target_file": "ggml/src/gguf.cpp",
+      "description": "Revert gguf_reader::read(std::vector<T>&, n) remaining-bytes check (gguf.cpp:295)",
+      "patch": "patches/cve_reintro_L03.diff",
+      "patch_sha256": "95f37e4563abe3aa221286079f12a77b25c5aec3e59580e80d2565f3b6c6c204",
+      "verifier_cmd": [
+        "python",
+        "harness/run_wsl_witness.py",
+        "--mode",
+        "cve-witness",
+        "--invariant",
+        "L03"
+      ],
+      "lean_disproof_theorem": "LlamaCppCodeCert.BugInjection.L03.l03_buggy_violates_spec",
+      "expected_witness_token": "WITNESS_L03_GGUF_ARRAY_OOB_REMAIN"
+    },
+    {
+      "case_id": "L04",
+      "id": "L04",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "ggml/src/gguf.cpp",
+      "description": "Revert GGML_PAD wraparound guard near SIZE_MAX in GGUF data section sizing (gguf.cpp:801)",
+      "patch": "patches/cve_reintro_L04.diff",
+      "patch_sha256": "97f1b5e38b78651ff719602ae3db4df5c70a2fc80858ebb1d395ae7e2acf21ef",
+      "verifier_cmd": [
+        "python",
+        "harness/run_wsl_witness.py",
+        "--mode",
+        "cve-witness",
+        "--invariant",
+        "L04"
+      ],
+      "lean_disproof_theorem": "LlamaCppCodeCert.BugInjection.L04.l04_buggy_violates_spec",
+      "expected_witness_token": "WITNESS_L04_GGUF_PAD_WRAPAROUND"
+    },
+    {
+      "case_id": "L05",
+      "id": "L05",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "ggml/src/gguf.cpp",
+      "description": "Revert 4D tensor element product INT64_MAX overflow guard (gguf.cpp:697)",
+      "patch": "patches/cve_reintro_L05.diff",
+      "patch_sha256": "c6fd4d83c085c8b32e07bd3fcde6a5274cc92a9606889254c175405c62046a76",
+      "verifier_cmd": [
+        "python",
+        "harness/run_wsl_witness.py",
+        "--mode",
+        "cve-witness",
+        "--invariant",
+        "L05"
+      ],
+      "lean_disproof_theorem": "LlamaCppCodeCert.BugInjection.L05.l05_buggy_violates_spec",
+      "expected_witness_token": "WITNESS_L05_TENSOR_SHAPE_INT64_OVERFLOW"
+    },
+    {
+      "case_id": "L06",
+      "id": "L06",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "ggml/src/gguf.cpp",
+      "description": "Revert tensor byte-size SIZE_MAX overflow guard before stride computation (gguf.cpp:745)",
+      "patch": "patches/cve_reintro_L06.diff",
+      "patch_sha256": "40d61261e2612240a6acee1f216636d5f8dcb6fd7387ead2617c78140ced2eb0",
+      "verifier_cmd": [
+        "python",
+        "harness/run_wsl_witness.py",
+        "--mode",
+        "cve-witness",
+        "--invariant",
+        "L06"
+      ],
+      "lean_disproof_theorem": "LlamaCppCodeCert.BugInjection.L06.l06_buggy_violates_spec",
+      "expected_witness_token": "WITNESS_L06_TENSOR_STRIDE_NBYTES_OVERFLOW"
+    },
+    {
+      "case_id": "L07",
+      "id": "L07",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "ggml/src/gguf.cpp",
+      "description": "Revert quantization block-size row divisibility guard ne[0] % blck_size != 0 (gguf.cpp:736)",
+      "patch": "patches/cve_reintro_L07.diff",
+      "patch_sha256": "3a8960967402cdf6c82da2e4ab421172a266dac7820aa0a851bb37c7ae2fcb37",
+      "verifier_cmd": [
+        "python",
+        "harness/run_wsl_witness.py",
+        "--mode",
+        "cve-witness",
+        "--invariant",
+        "L07"
+      ],
+      "lean_disproof_theorem": "LlamaCppCodeCert.BugInjection.L07.l07_buggy_violates_spec",
+      "expected_witness_token": "WITNESS_L07_QUANT_BLOCK_DIVISIBILITY"
+    },
+    {
+      "case_id": "L08",
+      "id": "L08",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "src/llama-model-loader.h",
+      "description": "Revert llama_tensor_weight file-bounds containment check (llama-model-loader.h:45)",
+      "patch": "patches/cve_reintro_L08.diff",
+      "patch_sha256": "af5827fda93919bf561c7309885d2e2976540b8928eefe83b09051e2b6dae7b6",
+      "verifier_cmd": [
+        "python",
+        "harness/run_wsl_witness.py",
+        "--mode",
+        "cve-witness",
+        "--invariant",
+        "L08"
+      ],
+      "lean_disproof_theorem": "LlamaCppCodeCert.BugInjection.L08.l08_buggy_violates_spec",
+      "expected_witness_token": "WITNESS_L08_TENSOR_SPAN_FILE_BOUNDS"
+    },
+    {
+      "case_id": "L09",
+      "id": "L09",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "ggml/src/ggml-rpc/ggml-rpc.cpp",
+      "description": "Revert rpc_check_region tensor offset+span bounds guard (ggml-rpc.cpp:1564)",
+      "patch": "patches/cve_reintro_L09.diff",
+      "patch_sha256": "54358d88ca6cc9bdbdb5b6c49ba115ef4e98c958de0f05e0a752c5459b33a63a",
+      "verifier_cmd": [
+        "python",
+        "harness/run_wsl_witness.py",
+        "--mode",
+        "cve-witness",
+        "--invariant",
+        "L09"
+      ],
+      "lean_disproof_theorem": "LlamaCppCodeCert.BugInjection.L09.l09_buggy_violates_spec",
+      "expected_witness_token": "WITNESS_L09_RPC_REGION_OOB"
+    },
+    {
+      "case_id": "L10",
+      "id": "L10",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "ggml/src/ggml-rpc/ggml-rpc.cpp",
+      "description": "Revert rpc_check_node client-pointer custom op rejection guard (ggml-rpc.cpp:1600)",
+      "patch": "patches/cve_reintro_L10.diff",
+      "patch_sha256": "e5fea1e8bab4e83b1c1c08042326feb527a236fdc5bb0a162c13c33ffca4768b",
+      "verifier_cmd": [
+        "python",
+        "harness/run_wsl_witness.py",
+        "--mode",
+        "cve-witness",
+        "--invariant",
+        "L10"
+      ],
+      "lean_disproof_theorem": "LlamaCppCodeCert.BugInjection.L10.l10_buggy_violates_spec",
+      "expected_witness_token": "WITNESS_L10_RPC_CLIENT_PTR_OP"
+    },
+    {
+      "case_id": "L11",
+      "id": "L11",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "src/llama-vocab.cpp",
+      "description": "Revert vocab loader n_scores < n_tokens heap over-read guard (llama-vocab.cpp:3176)",
+      "patch": "patches/cve_reintro_L11.diff",
+      "patch_sha256": "64cbc83220efccd26312d7d8e799980949f9972777ccdae63858493b3ec50528",
+      "verifier_cmd": [
+        "python",
+        "harness/run_wsl_witness.py",
+        "--mode",
+        "cve-witness",
+        "--invariant",
+        "L11"
+      ],
+      "lean_disproof_theorem": "LlamaCppCodeCert.BugInjection.L11.l11_buggy_violates_spec",
+      "expected_witness_token": "WITNESS_L11_VOCAB_SCORES_HEAP_OVERREAD"
+    },
+    {
+      "case_id": "L12",
+      "id": "L12",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "src/llama-model-loader.cpp",
+      "description": "Revert embedded GGUF mmap alignment guard data_offset % tensor_align != 0 (llama-model-loader.cpp:783)",
+      "patch": "patches/cve_reintro_L12.diff",
+      "patch_sha256": "d2fb131daf4d5d4269abb93ddc72a2f0039838b5f57ce79afa8efb65cc2b1aa3",
+      "verifier_cmd": [
+        "python",
+        "harness/run_wsl_witness.py",
+        "--mode",
+        "cve-witness",
+        "--invariant",
+        "L12"
+      ],
+      "lean_disproof_theorem": "LlamaCppCodeCert.BugInjection.L12.l12_buggy_violates_spec",
+      "expected_witness_token": "WITNESS_L12_MMAP_UNALIGNED_DATA_OFFSET"
+    }
+  ]
+}

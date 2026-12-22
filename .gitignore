@@ -1,0 +1,10 @@
+/third_party/
+.lake/
+.venv/
+out/
+build/
+__pycache__/
+*.exe
+*.o
+*.so
+*.tmp

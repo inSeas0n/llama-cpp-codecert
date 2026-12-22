@@ -1,0 +1,18 @@
+# LlamaCppCodeCert — Pure-Init Lean 4.37.0 & C++20 ASan/UBSan Verification of ggml-org/llama.cpp
+> First C++20 Hexa-Lingual T2 real-code formal verification campaign & first downstream consumer of ConstellationCore v1.2.0 Pillar 6 (ByteSec) + Pillar 7 (AbstractEqSat) targeting ggml-org/llama.cpp@5ceda6dfc410503d493fb303e9ddb72e0b4ef6f5 (MIT).
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI verification assistant: Gemini 4 Neon xHigh. Independent research; not affiliated with ggml-org, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 24 modules (23 project + 1 verbatim vendored `ConstellationCoreSingle.lean` v1.2.0, 58/58 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide, 0 grind)
+- Theorems: 89 audited project-owned public theorems (59 zero-axiom `[]`, 30 `[propext]`, 0 Classical.choice, 0 Quot.sound) + 130 vendored canon = 219 public theorems total
+- Palomar `lean/Challenge.lean`: 32 anonymous `example`s, 39 `#guard_msgs` axiom pins (19 `[]`, 20 `[propext]`); 5/5 kernels `KERNEL_PARANOID` (con-leche, con-ron, lean-kernel-challenge, leanchecker-paranoid, nanoda_bin)
+- Live C11+C++20 ASan+UBSan parity: 144/144 Lean-emitted vectors (`12 x 12`, `r = 1.0`, 0 ASan/UBSan errors, `zero_day_auto_embargo_triggered = false`, 12/12 unmodified `SAFE_REJECTED`)
+- `BugInjection/` & isolated TempDir CVE-reintro: 12/12 proved (`0 sorry`) & 12/12 `PASS_BUG_CAUGHT` (`live_repo_unchanged = true`, live UBSan crash on L05, live ASan heap-buffer-overflow crash on L11, 10/10 `VULN_ACCEPTED`)
+- Anti-Goodhart Dual TCB (35 code files): Tier-1 27 LOC (`0.4343% <= 2.00%` of 6,217 project LOC; packet 3,121 B) + Tier-2 357 LOC (`6.1766%` combined) + Proofs 2,340 LOC + Safe Host 3,493 LOC = 6,217 project LOC; + 2,625 LOC vendored canon excluded from Tier-1 denominator = 8,842 full-repo LOC (`0.3054%`)
+- Controls: 12/12 `neg/Neg_L01..L12.lean` fail (`rc = 1`); 12/12 hard-negative checks pass (`comparator/verify_all.py --strict`)
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean` & `lean/LlamaCppCodeCert/Spec/SecuritySpec.lean`: Palomar restatement (32 examples, 39 pins) & 27-LOC Tier-1 spec (L01-L12)
+- `docs/REPORT.md` & `docs/TRUSTED_BASE.md`: Full formal report & Dual TCB / live-ABI audit
+- `comparator.json` & `formalization.yaml`: Palomar comparator & v0.4 metadata
+- `SECURITY.md`: Defensive-only posture & upstream ggml-org/llama.cpp policy

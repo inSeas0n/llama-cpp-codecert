@@ -1,0 +1,22 @@
+name = "LlamaCppCodeCert"
+version = "1.0.0"
+defaultTargets = ["LlamaCppCodeCert", "Challenge", "VerifyAxioms", "EmitGoldenVectors"]
+
+moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true"]
+
+[[lean_lib]]
+name = "Vendor"
+globs = ["Vendor.+"]
+
+[[lean_lib]]
+name = "LlamaCppCodeCert"
+globs = ["LlamaCppCodeCert", "LlamaCppCodeCert.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "VerifyAxioms"
+
+[[lean_lib]]
+name = "EmitGoldenVectors"

@@ -1,0 +1,12 @@
+--- a/ggml/src/gguf.cpp
++++ b/ggml/src/gguf.cpp
+@@ -290,9 +290,6 @@
+             }
+         } else {
+             if (n > SIZE_MAX / sizeof(T)) {
+-                return false;
+-            }
+-            if (nbytes_remain < n * sizeof(T)) {
+                 return false;
+             }
+         }

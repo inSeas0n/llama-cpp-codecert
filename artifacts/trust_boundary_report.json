@@ -1,0 +1,436 @@
+{
+  "schema_version": "llama-cpp-codecert-dual-tcb-v1",
+  "verdict": "PASS_TRUST_BOUNDARY",
+  "ok": true,
+  "anti_goodhart_vendor_excluded": true,
+  "violations": [],
+  "max_unverified_ratio": 0.02,
+  "beta_audit": 0.004343,
+  "beta_audit_percent": 0.4343,
+  "beta_audit_with_vendor": 0.003054,
+  "beta_audit_with_vendor_percent": 0.3054,
+  "combined_tier1_tier2_ratio": 0.061766,
+  "combined_tier1_tier2_percent": 6.1766,
+  "counts": {
+    "project_owned_loc": 6217,
+    "vendored_canon_loc": 2625,
+    "full_repo_loc": 8842,
+    "boundary_loc": 27,
+    "tier1_security_spec_loc": 27,
+    "lean_forbidden_loc": 0,
+    "c_cpp_boundary_loc": 0,
+    "py_boundary_loc": 0,
+    "tier2_model_loc": 357,
+    "disjoint_proof_lean_loc": 2340,
+    "safe_host_loc": 3493,
+    "safe_c_cpp_loc": 1916,
+    "safe_python_loc": 1577,
+    "combined_tier1_tier2_loc": 384,
+    "files_scanned": 35
+  },
+  "packet_utf8_bytes": 3121,
+  "packet_max_bytes": 8192,
+  "boundary_items": [
+    {
+      "file": "lean/LlamaCppCodeCert/Spec/SecuritySpec.lean",
+      "line": 3,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def ggufHeaderSafe (fileLen ver : Nat) (nTen nKv : Int) (tSz kvSz sMax : Nat) (ok : Bool) : Prop :="
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Spec/SecuritySpec.lean",
+      "line": 5,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def ggufStrSafe (off sLen fileLen : Nat) (isKey : Bool) (bs : List Nat) (ok : Bool) : Prop :="
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Spec/SecuritySpec.lean",
+      "line": 7,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def ggufArraySafe (eType n eSz rem sMax : Nat) (ok : Bool) : Prop :="
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Spec/SecuritySpec.lean",
+      "line": 9,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def ggufAlignPadSafe (nBytes acc align sMax : Nat) (ok : Bool) : Prop :="
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Spec/SecuritySpec.lean",
+      "line": 11,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def tensorShapeSafe (nDims : Nat) (ne0 ne1 ne2 ne3 : Int) (ok : Bool) : Prop :="
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Spec/SecuritySpec.lean",
+      "line": 13,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def tensorStrideBytesSafe (ne0 ne1 ne2 ne3 qk tSz sMax : Nat) (ok : Bool) : Prop :="
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Spec/SecuritySpec.lean",
+      "line": 16,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def quantBlockSafe (tId ne0 qk tSz maxRow : Nat) (ok : Bool) : Prop :="
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Spec/SecuritySpec.lean",
+      "line": 18,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def tensorSpanSafe (dOff dSz fSz tOff tBytes expOff : Nat) (ok : Bool) : Prop :="
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Spec/SecuritySpec.lean",
+      "line": 20,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def rpcFrameRegionSafe (inSz hSz maxF off sz nCop str tBytes : Nat) (tVal ok : Bool) : Prop :="
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Spec/SecuritySpec.lean",
+      "line": 22,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def rpcGraphDagSafe (id opId curIdx nTen srcIdx : Nat) (cliPtr hasBuf hasData hasSrc ok : Bool) : Prop :="
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Spec/SecuritySpec.lean",
+      "line": 24,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def vocabBoundsSafe (nTok nScr nTyp pLen lstrip : Nat) (tok bufLen : Int) (hasScr hasTyp ok : Bool) : Prop :="
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Spec/SecuritySpec.lean",
+      "line": 26,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def mmapSpanAlignSafe (dOff tOff tBytes rOff rSz mSz fSz align : Nat) (useMmap ok : Bool) : Prop :="
+    }
+  ],
+  "per_file": [
+    {
+      "file": "comparator/verify_all.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "code_loc": 425,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "harness/align_wrap.c",
+      "language": "c_cpp",
+      "stratum": "stratum4_safe_host",
+      "code_loc": 14,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "harness/gguf_whitebox.cpp",
+      "language": "c_cpp",
+      "stratum": "stratum4_safe_host",
+      "code_loc": 166,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "harness/llama_cpp_parity_oracle.cpp",
+      "language": "c_cpp",
+      "stratum": "stratum4_safe_host",
+      "code_loc": 1292,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "harness/rpc_whitebox.cpp",
+      "language": "c_cpp",
+      "stratum": "stratum4_safe_host",
+      "code_loc": 181,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "harness/run_wsl_witness.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "code_loc": 53,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "harness/upstream_stubs.cpp",
+      "language": "c_cpp",
+      "stratum": "stratum4_safe_host",
+      "code_loc": 47,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "harness/vocab_whitebox.cpp",
+      "language": "c_cpp",
+      "stratum": "stratum4_safe_host",
+      "code_loc": 135,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "harness/whitebox_api.h",
+      "language": "c_cpp",
+      "stratum": "stratum4_safe_host",
+      "code_loc": 81,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/Challenge.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 257,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/EmitGoldenVectors.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 428,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 8,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/BugInjection/All.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 12,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/BugInjection/L01.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 42,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/BugInjection/L02.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 42,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/BugInjection/L03.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 33,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/BugInjection/L04.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 31,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/BugInjection/L05.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 31,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/BugInjection/L06.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 47,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/BugInjection/L07.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 29,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/BugInjection/L08.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 32,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/BugInjection/L09.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 45,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/BugInjection/L10.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 34,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/BugInjection/L11.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 38,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/BugInjection/L12.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 36,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Proofs/GgufByteSec.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 340,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 676,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Spec/GgufModel.lean",
+      "language": "lean",
+      "stratum": "stratum2_tier2_model",
+      "code_loc": 135,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Spec/RpcLoaderModel.lean",
+      "language": "lean",
+      "stratum": "stratum2_tier2_model",
+      "code_loc": 97,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Spec/SecuritySpec.lean",
+      "language": "lean",
+      "stratum": "stratum1_tier1_security_spec",
+      "code_loc": 27,
+      "boundary_loc": 27,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/LlamaCppCodeCert/Spec/TensorModel.lean",
+      "language": "lean",
+      "stratum": "stratum2_tier2_model",
+      "code_loc": 125,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "lean/Vendor/ConstellationCoreSingle.lean",
+      "language": "lean",
+      "stratum": "stratum5_vendored_canon",
+      "code_loc": 2625,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": true
+    },
+    {
+      "file": "lean/VerifyAxioms.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_lean_proof",
+      "code_loc": 179,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "scripts/trust_audit.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "code_loc": 821,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    },
+    {
+      "file": "tests/test_llamacpp_codecert.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "code_loc": 278,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "vendored": false
+    }
+  ]
+}

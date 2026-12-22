@@ -1,0 +1,14 @@
+--- a/ggml/src/ggml-rpc/ggml-rpc.cpp
++++ b/ggml/src/ggml-rpc/ggml-rpc.cpp
+@@ -1561,11 +1561,6 @@
+     }
+     const uint64_t span   = (n_copies - 1)*stride + size;
+     const uint64_t nbytes = ggml_nbytes(tensor);
+-    if (offset > nbytes || span > nbytes - offset) {
+-        LOG_ERROR("[%s] region (offset=%" PRIu64 ", span=%" PRIu64 ") out of tensor '%s' bounds (%" PRIu64 ")\n",
+-                  func, offset, span, tensor->name, nbytes);
+-        return false;
+-    }
+     return true;
+ }
+ 

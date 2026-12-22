@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llama-cpp-codecert"
+version = "1.0.0"
+description = "Pure-Init Lean 4.37.0 + C++20 ASan/UBSan real-code formal verification campaign for ggml-org/llama.cpp@5ceda6d"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["third_party", "build", ".lake"]

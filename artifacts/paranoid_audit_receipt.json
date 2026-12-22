@@ -1,0 +1,28 @@
+{
+  "schema_version": "palomar-paranoid-receipt-v1",
+  "repo": "llama-cpp-codecert",
+  "version": "1.0.0",
+  "ok": true,
+  "repo_verified": true,
+  "lean_check_level": "KERNEL_PARANOID",
+  "palomar_ready": true,
+  "comparator_hash": "47abed4bb3251fa562a600f24197860b91931d213d0a32e145a1f33bd734754b",
+  "lean_lexical_clean": true,
+  "lean_total_files": 36,
+  "lean_pos_files": 24,
+  "lean_neg_files": 12,
+  "lean_pos_theorems": 268,
+  "paranoid_checked_files": 1,
+  "paranoid_theorems_checked": 39,
+  "kernels_passed": [
+    "con-leche",
+    "con-ron",
+    "lean-kernel-challenge",
+    "leanchecker-paranoid",
+    "nanoda_bin"
+  ],
+  "kernels_skipped": [
+    "lean4lean:incompatible_olean_header_v4.37.0"
+  ],
+  "violations": []
+}

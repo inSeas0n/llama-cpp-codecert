@@ -1,0 +1,57 @@
+{
+  "upstream_repo": "https://github.com/ggml-org/llama.cpp",
+  "commit": "5ceda6dfc410503d493fb303e9ddb72e0b4ef6f5",
+  "commit_short": "5ceda6d",
+  "commit_subject": "metal : add BF16 operator support (#33989)",
+  "license": "MIT",
+  "local_path": "third_party/llama.cpp",
+  "hash_normalization": "LF (\\r\\n -> \\n)",
+  "perf_pr_03bdeb4_excluded": true,
+  "core_files": {
+    "ggml/src/gguf.cpp": {
+      "sha256": "9f6d50f5815670760de66b5cdb21451b46eec6febee15abc7a99c871e2900273",
+      "bytes_lf": 60321,
+      "loc": 1752
+    },
+    "ggml/include/gguf.h": {
+      "sha256": "108cb431b4e2c04e1ff1f1f21a8588a019da7d1f24ceca610d0d1ff0e24769fa",
+      "bytes_lf": 11428,
+      "loc": 212
+    },
+    "ggml/src/ggml.c": {
+      "sha256": "3ece987f3793ff6099e5f2fc6e2316a15313c50b51c698b1b869249a83bad2dc",
+      "bytes_lf": 274001,
+      "loc": 8470
+    },
+    "ggml/src/ggml-quants.c": {
+      "sha256": "dcaf2b907467d7a156b6bd4404cfff2a81a7ad1b59ce00cead1aaa7673a6715d",
+      "bytes_lf": 238282,
+      "loc": 5875
+    },
+    "ggml/src/ggml-rpc/ggml-rpc.cpp": {
+      "sha256": "ed7194d438a3111196b1bec47c0cac27f9a001b4a8503cf771ff5b90517ac2e1",
+      "bytes_lf": 141310,
+      "loc": 3392
+    },
+    "tools/rpc/rpc-server.cpp": {
+      "sha256": "0bef22416395b1abe4e84046e7a1ffc0a89ab6bf04d3e6bf468f87a82f453ba0",
+      "bytes_lf": 9187,
+      "loc": 252
+    },
+    "src/llama-vocab.cpp": {
+      "sha256": "af28a76a179d9a3cc1bf3bf928f6cb87d11e6e1a8fe9f328b89e709b5f381fc5",
+      "bytes_lf": 213081,
+      "loc": 5206
+    },
+    "src/llama-model-loader.cpp": {
+      "sha256": "e81ae83ec14a43212d7c87d43887b5b99b9e832f1f11a73fb4c4ae4764c98d09",
+      "bytes_lf": 93997,
+      "loc": 2084
+    },
+    "src/llama-model-loader.h": {
+      "sha256": "d88c7d3dec79dac2fe036ee1abec611cecf4b17d15cbf2ff7d84db703aaee01d",
+      "bytes_lf": 10430,
+      "loc": 286
+    }
+  }
+}

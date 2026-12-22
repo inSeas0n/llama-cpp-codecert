@@ -1,0 +1,110 @@
+{
+  "schema": "llama_cpp_codecert_live_audit/v1",
+  "ok": true,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "auto_embargo_latched": false,
+  "zero_day_auto_embargo_triggered": false,
+  "unpatched_live_vulns": 0,
+  "unpatched_defects_found": 0,
+  "upstream_repo": "https://github.com/ggml-org/llama.cpp",
+  "upstream_commit": "5ceda6dfc410503d493fb303e9ddb72e0b4ef6f5",
+  "upstream_head_matches_pin": true,
+  "pin_mismatches": [],
+  "security_policy_honored": true,
+  "audited_core_files": [
+    "ggml/src/gguf.cpp",
+    "ggml/include/gguf.h",
+    "ggml/src/ggml.c",
+    "ggml/src/ggml-quants.c",
+    "ggml/src/ggml-rpc/ggml-rpc.cpp",
+    "tools/rpc/rpc-server.cpp",
+    "src/llama-vocab.cpp",
+    "src/llama-model-loader.cpp",
+    "src/llama-model-loader.h"
+  ],
+  "offline_only": true,
+  "live_network_probes": 0,
+  "cpp20_parity_vectors_matched": 144,
+  "cpp20_parity_vectors_total": 144,
+  "cpp20_pearson_r": 1.0,
+  "asan_errors": 0,
+  "ubsan_errors": 0,
+  "cve_reintro_passed_cases": 12,
+  "historical_guards_checked": 12,
+  "historical_guards_present": 12,
+  "guard_results": [
+    {
+      "id": "L01",
+      "advisory_id": "CWE-190 (gguf.cpp:508 n_tensors allocation overflow)",
+      "target_file": "ggml/src/gguf.cpp",
+      "guard_present": true
+    },
+    {
+      "id": "L02",
+      "advisory_id": "CWE-125 (gguf.cpp:334 gguf_reader string remaining-bytes OOB)",
+      "target_file": "ggml/src/gguf.cpp",
+      "guard_present": true
+    },
+    {
+      "id": "L03",
+      "advisory_id": "CWE-125 (gguf.cpp:295 gguf_reader vector remaining-bytes OOB)",
+      "target_file": "ggml/src/gguf.cpp",
+      "guard_present": true
+    },
+    {
+      "id": "L04",
+      "advisory_id": "CWE-190 (gguf.cpp:801 GGML_PAD alignment wraparound near SIZE_MAX)",
+      "target_file": "ggml/src/gguf.cpp",
+      "guard_present": true
+    },
+    {
+      "id": "L05",
+      "advisory_id": "CWE-190 (gguf.cpp:697 4D tensor element product INT64_MAX overflow)",
+      "target_file": "ggml/src/gguf.cpp",
+      "guard_present": true
+    },
+    {
+      "id": "L06",
+      "advisory_id": "CWE-190 (gguf.cpp:745 tensor byte-stride SIZE_MAX overflow)",
+      "target_file": "ggml/src/gguf.cpp",
+      "guard_present": true
+    },
+    {
+      "id": "L07",
+      "advisory_id": "CWE-369 (gguf.cpp:736 quantization block-size row divisibility)",
+      "target_file": "ggml/src/gguf.cpp",
+      "guard_present": true
+    },
+    {
+      "id": "L08",
+      "advisory_id": "CWE-125 (llama-model-loader.h:45 tensor weight file-bounds containment)",
+      "target_file": "src/llama-model-loader.h",
+      "guard_present": true
+    },
+    {
+      "id": "L09",
+      "advisory_id": "CWE-787 (ggml-rpc.cpp:1564 rpc_check_region tensor offset+span OOB)",
+      "target_file": "ggml/src/ggml-rpc/ggml-rpc.cpp",
+      "guard_present": true
+    },
+    {
+      "id": "L10",
+      "advisory_id": "CWE-476 (ggml-rpc.cpp:1600 rpc_check_node client-pointer op rejection)",
+      "target_file": "ggml/src/ggml-rpc/ggml-rpc.cpp",
+      "guard_present": true
+    },
+    {
+      "id": "L11",
+      "advisory_id": "CWE-125 (llama-vocab.cpp:3176 vocab n_scores < n_tokens heap over-read)",
+      "target_file": "src/llama-vocab.cpp",
+      "guard_present": true
+    },
+    {
+      "id": "L12",
+      "advisory_id": "CWE-125 (llama-model-loader.cpp:783 mmap data_offset alignment guard)",
+      "target_file": "src/llama-model-loader.cpp",
+      "guard_present": true
+    }
+  ],
+  "findings": []
+}

@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0.0",
+  "target": "ggml-org/llama.cpp",
+  "commit": "5ceda6dfc410503d493fb303e9ddb72e0b4ef6f5",
+  "strict": true,
+  "ok": true,
+  "verdict": "PASS_ALL_VERIFIED",
+  "pins": {
+    "ok": true,
+    "upstream_files_checked": 9,
+    "upstream_mismatches": [],
+    "constellation_core_sha256_match": true,
+    "constellation_core_sha256": "73ce6f76c2aa3388f3e88e86c69326afa222774b70e73c58a69a6f279854d42d"
+  },
+  "lean": {
+    "ok": true,
+    "lake_build_rc": 0,
+    "verify_axioms_rc": 0,
+    "emit_golden_vectors_rc": 0,
+    "golden_vectors_sha256": "b26dd44516b6e170ac643d39d48acff30b48ad702d28aabce1baddbb44c3436e",
+    "golden_vectors_sha256_match": true,
+    "axiom_pins_checked": 89,
+    "disallowed_axiom_pins": 0,
+    "neg_controls_total": 12,
+    "neg_controls_rejected": 12,
+    "neg_results": {
+      "Neg_L01.lean": {
+        "rc": 1,
+        "rejected_as_expected": true
+      },
+      "Neg_L02.lean": {
+        "rc": 1,
+        "rejected_as_expected": true
+      },
+      "Neg_L03.lean": {
+        "rc": 1,
+        "rejected_as_expected": true
+      },
+      "Neg_L04.lean": {
+        "rc": 1,
+        "rejected_as_expected": true
+      },
+      "Neg_L05.lean": {
+        "rc": 1,
+        "rejected_as_expected": true
+      },
+      "Neg_L06.lean": {
+        "rc": 1,
+        "rejected_as_expected": true
+      },
+      "Neg_L07.lean": {
+        "rc": 1,
+        "rejected_as_expected": true
+      },
+      "Neg_L08.lean": {
+        "rc": 1,
+        "rejected_as_expected": true
+      },
+      "Neg_L09.lean": {
+        "rc": 1,
+        "rejected_as_expected": true
+      },
+      "Neg_L10.lean": {
+        "rc": 1,
+        "rejected_as_expected": true
+      },
+      "Neg_L11.lean": {
+        "rc": 1,
+        "rejected_as_expected": true
+      },
+      "Neg_L12.lean": {
+        "rc": 1,
+        "rejected_as_expected": true
+      }
+    },
+    "errors": []
+  },
+  "wsl_cpp20_asan_ubsan": {
+    "ok": true,
+    "rc": 0,
+    "passed": 144,
+    "total_vectors": 144,
+    "failed": 0,
+    "asan_errors": 0,
+    "ubsan_errors": 0,
+    "pearson_r": 1,
+    "safe_unmodified_witnesses": 12,
+    "live_abi": {
+      "sizeof_gguf_tensor_info": 344,
+      "sizeof_gguf_kv": 88,
+      "ggml_type_count": 144,
+      "ggml_op_count": 101,
+      "ggml_op_custom": 93,
+      "gguf_type_count": 13
+    },
+    "stderr_tail": ""
+  },
+  "dual_tcb": {
+    "ok": true,
+    "verdict": "PASS_TRUST_BOUNDARY",
+    "anti_goodhart_vendor_excluded": true,
+    "beta_audit_percent": 0.4343,
+    "beta_audit_with_vendor_percent": 0.3054,
+    "counts": {
+      "project_owned_loc": 6217,
+      "vendored_canon_loc": 2625,
+      "full_repo_loc": 8842,
+      "boundary_loc": 27,
+      "tier1_security_spec_loc": 27,
+      "lean_forbidden_loc": 0,
+      "c_cpp_boundary_loc": 0,
+      "py_boundary_loc": 0,
+      "tier2_model_loc": 357,
+      "disjoint_proof_lean_loc": 2340,
+      "safe_host_loc": 3493,
+      "safe_c_cpp_loc": 1916,
+      "safe_python_loc": 1577,
+      "combined_tier1_tier2_loc": 384,
+      "files_scanned": 35
+    }
+  },
+  "hard_negatives": {
+    "ok": true,
+    "total": 12,
+    "passed": 12,
+    "controls": {
+      "HN01_tampered_vector_detected": {
+        "ok": true
+      },
+      "HN02_tampered_constellation_core_sha_detected": {
+        "ok": true
+      },
+      "HN03_tampered_upstream_sha_detected": {
+        "ok": true
+      },
+      "HN04_anti_goodhart_vendor_excluded": {
+        "ok": true,
+        "verdict": "FAIL_TRUST_BOUNDARY",
+        "beta_audit": 0.166667,
+        "beta_audit_with_vendor": 0.032258
+      },
+      "HN05_FAIL_SILENT_PASS_MIRAGE": {
+        "ok": true,
+        "verdict": "FAIL_SILENT_PASS_MIRAGE"
+      },
+      "HN06_lean_string_char_mask_caught": {
+        "ok": true,
+        "lean_forbidden_loc": 4,
+        "categories": [
+          "lean_forbidden:axiom",
+          "lean_forbidden:native_decide",
+          "lean_forbidden:sorry"
+        ]
+      },
+      "HN07_c_comment_string_literal_mask_caught": {
+        "ok": true,
+        "categories": [
+          "c_extern_c"
+        ]
+      },
+      "HN08_python_eval_after_string_literal_caught": {
+        "ok": true,
+        "categories": [
+          "py_forbidden_call:eval"
+        ]
+      },
+      "HN09_lean_positive_control": {
+        "ok": true,
+        "rc": 0
+      },
+      "HN10_bug_injection_reexported": {
+        "ok": true,
+        "missing": []
+      },
+      "HN11_lf_bom_pii_hygiene": {
+        "ok": true,
+        "synthetic_tamper_caught": true,
+        "live_files_checked": 97,
+        "live_crlf": [],
+        "live_bom": [],
+        "live_pii": []
+      },
+      "HN12_cve_reintro_lock_and_tier1_under_2pct": {
+        "ok": true,
+        "patches_sha_and_apply_ok": true,
+        "rc_receipt_12_of_12_ok": true,
+        "tier1_beta_audit_percent": 0.4343,
+        "tier1_under_2pct": true
+      }
+    }
+  }
+}

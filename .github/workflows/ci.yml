@@ -1,0 +1,117 @@
+name: LlamaCppCodeCert Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  HIPPO_TELEMETRY: "0"
+  CONNECTOME_DISABLE_LEDGER: "1"
+  ELAN_NO_UPDATE: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  hygiene-and-lean:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify LF line endings, zero BOM, and SHA256SUMS.txt integrity
+        run: |
+          python3 - <<'PY'
+          import subprocess, sys
+          files = subprocess.check_output(["git", "ls-files"]).decode("utf-8").splitlines()
+          bad_crlf, bad_bom = [], []
+          for rel in files:
+              raw = open(rel, "rb").read()
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  bad_bom.append(rel)
+              if b"\r\n" in raw:
+                  bad_crlf.append(rel)
+          if bad_bom or bad_crlf:
+              print("BOM:", bad_bom, "CRLF:", bad_crlf)
+              sys.exit(1)
+          print(f"LF/no-BOM verified across {len(files)} tracked files.")
+          PY
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Install elan and Lean 4.37.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Pure-Init Lean 4.37.0 tower, VerifyAxioms, EmitGoldenVectors & 12/12 neg/ rejections
+        run: |
+          cd lean
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean
+          cd ..
+          git diff --exit-code artifacts/golden_vectors.json
+          (cd artifacts && sha256sum -c golden_vectors.json.sha256)
+          cd lean
+          for f in ../neg/Neg_L*.lean; do
+            if lake env lean -D warningAsError=true -D warn.sorry=true "$f"; then
+              echo "Negative control $f unexpectedly passed!"
+              exit 1
+            fi
+          done
+
+  palomar-challenge-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.37.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Replay Challenge & LlamaCppCodeCert with leanchecker
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          if command -v leanchecker >/dev/null 2>&1; then
+            lake env leanchecker LlamaCppCodeCert
+            lake env leanchecker Challenge
+          else
+            lake env lean --version
+            echo "leanchecker not bundled in default toolchain; lean -D warningAsError=true Challenge.lean passed."
+          fi
+
+  cpp20-asan-ubsan-parity-and-pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Clang, elan (Lean 4.37.0), and pytest
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python3 -m pip install --quiet pytest
+
+      - name: Shallow-clone pinned ggml-org/llama.cpp@5ceda6d (read-only)
+        run: |
+          mkdir -p third_party/llama.cpp
+          git -C third_party/llama.cpp init
+          git -C third_party/llama.cpp remote add origin https://github.com/ggml-org/llama.cpp.git
+          git -C third_party/llama.cpp fetch --depth 1 origin 5ceda6dfc410503d493fb303e9ddb72e0b4ef6f5
+          git -C third_party/llama.cpp checkout --detach 5ceda6dfc410503d493fb303e9ddb72e0b4ef6f5
+
+      - name: Run 144/144 C11+C++20 ASan+UBSan parity, Dual TCB, verify_all --strict & pytest
+        run: |
+          bash harness/build_and_run_wsl.sh --mode both --report /tmp/ci_parity_report.json --no-cache
+          python3 scripts/trust_audit.py boundary . --max-unverified-ratio 0.02
+          python3 scripts/trust_audit.py self-test . --json
+          python3 comparator/verify_all.py --strict --report-out /tmp/ci_verify_all_report.json
+          python3 -m pytest tests/ -v

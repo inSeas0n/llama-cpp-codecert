@@ -1,0 +1,112 @@
+{
+  "schema_version": "citation-audit-summary-v1",
+  "manuscript": "docs/REPORT.md",
+  "models": {
+    "parse": "gemini-4-neon-xhigh",
+    "compare": "gemini-4-neon-xhigh",
+    "claim": "gemini-4-neon-xhigh"
+  },
+  "ok": true,
+  "total_references": 8,
+  "verified_correct": 8,
+  "minor_inconsistency": 0,
+  "major_inconsistency": 0,
+  "fabricated_references": 0,
+  "discrepancies_total": 0,
+  "fulltext_pdfs_matched": 5,
+  "claims_total": 28,
+  "claims_supported": 15,
+  "claims_inconclusive": 0,
+  "claims_unsupported": 0,
+  "claims_no_fulltext": 13,
+  "references": [
+    {
+      "ref_id": "ref-1",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "year": "2021",
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "openalex_id": "W3178506813",
+      "fulltext_source": "openalex",
+      "discrepancies": []
+    },
+    {
+      "ref_id": "ref-2",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "AddressSanitizer: A Fast Address Sanity Checker",
+      "year": "2012",
+      "doi": null,
+      "openalex_id": "W1878544538",
+      "fulltext_source": null,
+      "discrepancies": []
+    },
+    {
+      "ref_id": "ref-3",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "egg: Fast and Extensible Equality Saturation",
+      "year": "2021",
+      "doi": "10.1145/3434304",
+      "openalex_id": "W3099525000",
+      "fulltext_source": "arxiv",
+      "discrepancies": []
+    },
+    {
+      "ref_id": "ref-4",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "Abstract Interpretation: A Unified Lattice Model for Static Analysis of Programs by Construction or Approximation of Fixpoints",
+      "year": "1977",
+      "doi": "10.1145/512950.512973",
+      "openalex_id": "W2043100293",
+      "fulltext_source": null,
+      "discrepancies": []
+    },
+    {
+      "ref_id": "ref-5",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "Understanding Integer Overflow in C/C++",
+      "year": "2015",
+      "doi": "10.1145/2743019",
+      "openalex_id": "W2621026180",
+      "fulltext_source": null,
+      "discrepancies": []
+    },
+    {
+      "ref_id": "ref-6",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "Towards Optimization-Safe Systems: Analyzing the Impact of Undefined Behavior",
+      "year": "2013",
+      "doi": "10.1145/2517349.2522728",
+      "openalex_id": "W1978364288",
+      "fulltext_source": "openalex",
+      "discrepancies": []
+    },
+    {
+      "ref_id": "ref-7",
+      "status": "CORRECT",
+      "matched_source": "web_search",
+      "title": "EverParse: Verified Secure Zero-Copy Parsers for Authenticated Message Formats",
+      "year": "2019",
+      "doi": null,
+      "openalex_id": null,
+      "fulltext_source": "web_search",
+      "discrepancies": []
+    },
+    {
+      "ref_id": "ref-8",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "Formal Verification of a Realistic Compiler",
+      "year": "2009",
+      "doi": "10.1145/1538788.1538814",
+      "openalex_id": "W2023035194",
+      "fulltext_source": "openalex",
+      "discrepancies": []
+    }
+  ]
+}

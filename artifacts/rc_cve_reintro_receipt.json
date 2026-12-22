@@ -1,0 +1,211 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": ".",
+  "total_cases": 12,
+  "passed_cases": 12,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "L01",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 18.36,
+      "matched_tokens": [
+        "WITNESS_L01_GGUF_HEADER_NTENSORS_OVERFLOW"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_L01_GGUF_HEADER_NTENSORS_OVERFLOW']",
+      "stdout_tail": "BUILD_OK: wall_ms=13293 cache=1\nWITNESS_L01_GGUF_HEADER_NTENSORS_OVERFLOW VULN_ACCEPTED:L01 child_rc=2",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "L02",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 6.658,
+      "matched_tokens": [
+        "WITNESS_L02_GGUF_STR_OOB_REMAIN"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_L02_GGUF_STR_OOB_REMAIN']",
+      "stdout_tail": "BUILD_OK: wall_ms=4895 cache=1\nWITNESS_L02_GGUF_STR_OOB_REMAIN VULN_ACCEPTED:L02 child_rc=2",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "L03",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 6.931,
+      "matched_tokens": [
+        "WITNESS_L03_GGUF_ARRAY_OOB_REMAIN"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_L03_GGUF_ARRAY_OOB_REMAIN']",
+      "stdout_tail": "BUILD_OK: wall_ms=5059 cache=1\nWITNESS_L03_GGUF_ARRAY_OOB_REMAIN VULN_ACCEPTED:L03 child_rc=2",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "L04",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 6.204,
+      "matched_tokens": [
+        "WITNESS_L04_GGUF_PAD_WRAPAROUND"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_L04_GGUF_PAD_WRAPAROUND']",
+      "stdout_tail": "BUILD_OK: wall_ms=5937 cache=1\nWITNESS_L04_GGUF_PAD_WRAPAROUND VULN_ACCEPTED:L04 child_rc=2",
+      "stderr_tail": "VULN: gguf_init_from_callback accepted wrapped tensor with data_size=0"
+    },
+    {
+      "case_id": "L05",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 6.202,
+      "matched_tokens": [
+        "WITNESS_L05_TENSOR_SHAPE_INT64_OVERFLOW"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_L05_TENSOR_SHAPE_INT64_OVERFLOW']",
+      "stdout_tail": "BUILD_OK: wall_ms=4586 cache=1\nWITNESS_L05_TENSOR_SHAPE_INT64_OVERFLOW VULN_SANITIZER_CRASH:L05 asan=0 ubsan=1 child_rc=134",
+      "stderr_tail": ":run_cve_witness(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)::$_4&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14\n    #4 0x59a6e5b16a0f in std::enable_if<is_invocable_r_v<int, (anonymous namespace)::run_cve_witness(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)::$_4&>, int>::"
+    },
+    {
+      "case_id": "L06",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 6.431,
+      "matched_tokens": [
+        "WITNESS_L06_TENSOR_STRIDE_NBYTES_OVERFLOW"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_L06_TENSOR_STRIDE_NBYTES_OVERFLOW']",
+      "stdout_tail": "BUILD_OK: wall_ms=4380 cache=1\nWITNESS_L06_TENSOR_STRIDE_NBYTES_OVERFLOW VULN_ACCEPTED:L06 child_rc=2",
+      "stderr_tail": "VULN: gguf_init_from_callback accepted 16EiB F32 tensor with size=0 mono=0"
+    },
+    {
+      "case_id": "L07",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 6.452,
+      "matched_tokens": [
+        "WITNESS_L07_QUANT_BLOCK_DIVISIBILITY"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_L07_QUANT_BLOCK_DIVISIBILITY']",
+      "stdout_tail": "BUILD_OK: wall_ms=4756 cache=1\nWITNESS_L07_QUANT_BLOCK_DIVISIBILITY VULN_ACCEPTED:L07 child_rc=2",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "L08",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 19.768,
+      "matched_tokens": [
+        "WITNESS_L08_TENSOR_SPAN_FILE_BOUNDS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_L08_TENSOR_SPAN_FILE_BOUNDS']",
+      "stdout_tail": "BUILD_OK: wall_ms=18893 cache=1\nWITNESS_L08_TENSOR_SPAN_FILE_BOUNDS VULN_ACCEPTED:L08 child_rc=2",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "L09",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 9.707,
+      "matched_tokens": [
+        "WITNESS_L09_RPC_REGION_OOB"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_L09_RPC_REGION_OOB']",
+      "stdout_tail": "BUILD_OK: wall_ms=7449 cache=1\nWITNESS_L09_RPC_REGION_OOB VULN_ACCEPTED:L09 child_rc=2",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "L10",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 9.249,
+      "matched_tokens": [
+        "WITNESS_L10_RPC_CLIENT_PTR_OP"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_L10_RPC_CLIENT_PTR_OP']",
+      "stdout_tail": "BUILD_OK: wall_ms=7345 cache=1\nWITNESS_L10_RPC_CLIENT_PTR_OP VULN_ACCEPTED:L10 child_rc=2",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "L11",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 11.44,
+      "matched_tokens": [
+        "WITNESS_L11_VOCAB_SCORES_HEAP_OVERREAD"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_L11_VOCAB_SCORES_HEAP_OVERREAD']",
+      "stdout_tail": "BUILD_OK: wall_ms=10743 cache=1\nWITNESS_L11_VOCAB_SCORES_HEAP_OVERREAD VULN_SANITIZER_CRASH:L11 asan=1 ubsan=0 child_rc=134",
+      "stderr_tail": "r()() const <TempDir>/harness/llama_cpp_parity_oracle.cpp:1420:30\n    #4 0x60b3ed185674 in int std::__invoke_impl<int, (anonymous namespace)::run_cve_witness(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)::$_10&>(std::__invoke_other, (anonymous namespace)::run_cve_witness(std::__cxx1"
+    },
+    {
+      "case_id": "L12",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 10.7,
+      "matched_tokens": [
+        "WITNESS_L12_MMAP_UNALIGNED_DATA_OFFSET"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_L12_MMAP_UNALIGNED_DATA_OFFSET']",
+      "stdout_tail": "BUILD_OK: wall_ms=8667 cache=1\nWITNESS_L12_MMAP_UNALIGNED_DATA_OFFSET VULN_ACCEPTED:L12 child_rc=2",
+      "stderr_tail": ""
+    }
+  ],
+  "generated_utc": "2026-12-22T07:09:41Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

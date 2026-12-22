@@ -1,0 +1,12 @@
+--- a/ggml/src/ggml-rpc/ggml-rpc.cpp
++++ b/ggml/src/ggml-rpc/ggml-rpc.cpp
+@@ -1597,9 +1597,6 @@
+ }
+ 
+ static bool rpc_check_node(const ggml_tensor * node) {
+-    if (rpc_op_has_client_pointers(node)) {
+-        return false;
+-    }
+     if (ggml_op_is_empty(node->op)) {
+         return true;
+     }

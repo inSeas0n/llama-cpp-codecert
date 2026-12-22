@@ -1,0 +1,13 @@
+--- a/ggml/src/gguf.cpp
++++ b/ggml/src/gguf.cpp
+@@ -329,10 +329,6 @@
+         }
+         if (size > GGUF_MAX_STRING_LENGTH) {
+             GGML_LOG_ERROR("%s: string length %" PRIu64 " exceeds maximum %" PRIu64 "\n", __func__, size, (uint64_t) GGUF_MAX_STRING_LENGTH);
+-            return false;
+-        }
+-        if (size > nbytes_remain) {
+-            GGML_LOG_ERROR("%s: string length %" PRIu64 " exceeds remaining file size %" PRIu64 " bytes\n", __func__, size, nbytes_remain);
+             return false;
+         }
+         dst.resize(static_cast<size_t>(size));

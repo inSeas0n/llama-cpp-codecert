@@ -1,0 +1,251 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "LlamaCppCodeCert: Pure-Init Lean 4.37.0 & C++20 ASan/UBSan Real-Code Formal Verification Suite for ggml-org/llama.cpp"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide, 0 grind) real-code
+    formal verification of the C11/C++20 LLM inference runtime `ggml-org/llama.cpp` (pinned
+    read-only at commit `5ceda6dfc410503d493fb303e9ddb72e0b4ef6f5`, MIT). First C++20
+    Hexa-Lingual T2 campaign and first downstream consumer of `ConstellationCore v1.2.0`
+    Pillar 6 (`ByteSec`) and Pillar 7 (`AbstractEqSat`). Formalizes twelve memory-safety and
+    integer-overflow invariants (`L01`-`L12`) spanning GGUF binary parsing (`gguf.cpp`), GGML
+    4D tensor shapes, byte strides, and quantization block divisibility (`ggml.c`, `gguf.cpp`),
+    GGML-RPC packet framing, region checks, and computation-graph DAG validation
+    (`ggml-rpc.cpp`), vocabulary array and output-buffer bounds (`llama-vocab.cpp`), and mmap
+    alignment/containment (`llama-model-loader.{h,cpp}`). Across 24 Pure-Init Lean modules
+    under `lean/` (`lake_dir = "lean"`, 23 project-owned + 1 verbatim vendored
+    `ConstellationCoreSingle.lean`, 58/58 Lake jobs), proves 89 audited project-owned public
+    theorems (59 zero-axiom `[]`, 30 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`) plus
+    130 vendored canon theorems (219 public theorems total), restates 32 anonymous headline
+    claims with 39 `#guard_msgs` axiom pins in `lean/Challenge.lean`, refutes 12/12 failing
+    negative controls (`neg/Neg_L01..L12.lean`), verifies 144/144 Lean-emitted golden vectors
+    bit-for-bit against live C11+C++20 `5ceda6d` compiled under Clang ASan+UBSan (`r = 1.0`,
+    0 sanitizer errors, `zero_day_auto_embargo_triggered = false`), catches 12/12 guard
+    reversions in isolated `TemporaryDirectory()` CVE-reintroduction runs
+    (`live_repo_unchanged = true`, including live UBSan crash on `L05` and live ASan crash on
+    `L11`), and enforces an Anti-Goodhart Dual TCB Tier-1 boundary of 0.4343% (27 / 6,217
+    project-owned LOC excluding 2,625 LOC vendored canon; 8,842 full-repo LOC, full-repo ratio
+    0.3054%). Independently replayed across 5/5 Lean 4 kernels (`lean-kernel-challenge`,
+    `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, `con-ron`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "68N15"
+    - "68M25"
+
+sources:
+  - title: "ggml-org/llama.cpp: LLM inference in C/C++ (commit 5ceda6dfc410503d493fb303e9ddb72e0b4ef6f5)"
+    authors:
+      - "Georgi Gerganov"
+      - "llama.cpp Contributors"
+    id: "https://github.com/ggml-org/llama.cpp/tree/5ceda6dfc410503d493fb303e9ddb72e0b4ef6f5"
+    type: "software"
+    location: "ggml/src/gguf.cpp, ggml/include/gguf.h, ggml/src/ggml.c, ggml/src/ggml-quants.c, ggml/src/ggml-rpc/ggml-rpc.cpp, tools/rpc/rpc-server.cpp, src/llama-vocab.cpp, src/llama-model-loader.{h,cpp}"
+    relationship: "formalizes"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream C11/C++20 LLM inference runtime across 9 SHA-256-locked core files. All 12 invariants L01-L12 pass 144/144 live ASan+UBSan parity vectors and 12/12 clean witnesses with zero_day_auto_embargo_triggered = false."
+  - title: "ConstellationCore v1.2.0: Shared Pure-Init Lean 4 Verification Canon (ByteSec Pillar 6 + AbstractEqSat Pillar 7)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25484246"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon (146,088 B, 130 public canon theorems, SHA-256 73ce6f76c2aa3388f3e88e86c69326afa222774b70e73c58a69a6f279854d42d), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25484246"
+    relationship: "builds-on"
+    note: >-
+      First downstream consumer of ConstellationCore v1.2.0 Pillar 6 (ConstellationCore.ByteSec)
+      for L01, L02, L03, L08, L09, L11 and Pillar 7 (ConstellationCore.AbstractEqSat) for L04,
+      L05, L06, L07, L10, L12.
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: >-
+      Methodological reference for the BugInjection non-vacuity and comparator verification
+      pattern. Independent work; not affiliated with Google LLC or Google DeepMind.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean,
+      formalization.yaml (v0.4), and comparator.json convention (arXiv:2611.21749).
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        12/12 failing negative controls (`neg/`), executable Lean-to-C++20 golden-vector parity
+        (144 vectors under Clang C11/C++20 ASan+UBSan), 12/12 `BugInjection/` machine-checked
+        disproofs, isolated TempDir C++20 CVE-reintroduction harness (`harness/`, `patches/`,
+        `rc trust-audit cve-reintro`, `scripts/trust_audit.py`), and `agy-verify` 5-kernel
+        paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + Clang C11/C++20 ASan/UBSan verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI verification assistance
+    from Gemini 4 Neon xHigh; all Lean 4.37.0 proofs, BugInjection disproofs, negative controls,
+    C11+C++20 ASan+UBSan parity checks, isolated CVE-reintroduction runs, and 5-kernel replays
+    (`lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, `con-ron`) were
+    independently machine-checked. Independent research by Jordan D. Endres; not affiliated with,
+    endorsed by, sponsored by, or officially connected to ggml-org, Google LLC, Google DeepMind,
+    Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 24 Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 23 project-owned
+    modules + 1 verbatim vendored `ConstellationCoreSingle.lean`; 58/58 Lake jobs, 0 `sorry`,
+    0 Mathlib), 12 failing negative controls (`neg/Neg_L01..L12.lean`), 12 surgical guard-reversion
+    unified C++20 diffs (`patches/cve_reintro_L01..L12.diff`), and a zero-`extern "C"` C11+C++20
+    ASan+UBSan differential parity and witness harness (`harness/`). `lean/VerifyAxioms.lean`
+    audits all 89 project-owned public theorems (59 zero-axiom `[]`, 30 `[propext]`, 0
+    `Classical.choice`, 0 `Quot.sound`; plus 130 vendored canon = 219 public theorems total).
+    `lean/Challenge.lean` restates 32 anonymous headline examples and axiom-pins 39 headline
+    theorems (19 zero-axiom `[]`, 20 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`, 0
+    `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "cd lean && lake build && cd .. && python comparator/verify_all.py --strict && agy-verify publish-audit --repos llama-cpp-codecert --check-staging-meta --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "LlamaCppCodeCert.Proofs.l01_ggufHeader_sound"
+      file: "lean/LlamaCppCodeCert/Proofs/GgufByteSec.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l02_ggufStr_sound"
+      file: "lean/LlamaCppCodeCert/Proofs/GgufByteSec.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l02_ggufStr_key_rejects_nul_byte"
+      file: "lean/LlamaCppCodeCert/Proofs/GgufByteSec.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l03_ggufArray_sound"
+      file: "lean/LlamaCppCodeCert/Proofs/GgufByteSec.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l03_ggufArray_prefix_slice_safe"
+      file: "lean/LlamaCppCodeCert/Proofs/GgufByteSec.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l04_ggufAlignPad_sound"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l04_alignPad_abstract_sign_chain"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l05_tensorShape_sound"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l05_tensorShape_abstract_nonneg_product"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l05_tensorShape_positive_dims_strict_pos"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l06_tensorStrideBytes_sound"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l06_tensorStride_abstract_pos_chain"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l06_tensorStride_strict_growth"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l06_rpcTensorNbytes_non_overflow"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l07_quantBlock_sound"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l07_quantBlock_exact_block_reconstruct"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l07_quantBlock_abstract_sign_and_row_mono"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l08_tensorSpan_sound"
+      file: "lean/LlamaCppCodeCert/Proofs/GgufByteSec.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l08_tensorSpan_subwindow_in_file"
+      file: "lean/LlamaCppCodeCert/Proofs/GgufByteSec.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l09_rpcFrameRegion_sound"
+      file: "lean/LlamaCppCodeCert/Proofs/GgufByteSec.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l09_rpcFrame_header_payload_partition"
+      file: "lean/LlamaCppCodeCert/Proofs/GgufByteSec.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l10_rpcGraphDag_sound"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l10_rpcGraphDag_abstract_topo_gaps_pos"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l11_vocabBounds_sound"
+      file: "lean/LlamaCppCodeCert/Proofs/GgufByteSec.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l12_mmapSpanAlign_sound"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.l12_mmapSpan_subrange_transitive_safe"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.Proofs.master_l01_through_l12_all_safe"
+      file: "lean/LlamaCppCodeCert/Proofs/TensorAbstractEqSat.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.BugInjection.L01.l01_buggy_violates_spec"
+      file: "lean/LlamaCppCodeCert/BugInjection/L01.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.BugInjection.L02.l02_buggy_violates_spec"
+      file: "lean/LlamaCppCodeCert/BugInjection/L02.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.BugInjection.L03.l03_buggy_violates_spec"
+      file: "lean/LlamaCppCodeCert/BugInjection/L03.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.BugInjection.L04.l04_buggy_violates_spec"
+      file: "lean/LlamaCppCodeCert/BugInjection/L04.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.BugInjection.L05.l05_buggy_violates_spec"
+      file: "lean/LlamaCppCodeCert/BugInjection/L05.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.BugInjection.L06.l06_buggy_violates_spec"
+      file: "lean/LlamaCppCodeCert/BugInjection/L06.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.BugInjection.L07.l07_buggy_violates_spec"
+      file: "lean/LlamaCppCodeCert/BugInjection/L07.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.BugInjection.L08.l08_buggy_violates_spec"
+      file: "lean/LlamaCppCodeCert/BugInjection/L08.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.BugInjection.L09.l09_buggy_violates_spec"
+      file: "lean/LlamaCppCodeCert/BugInjection/L09.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.BugInjection.L10.l10_buggy_violates_spec"
+      file: "lean/LlamaCppCodeCert/BugInjection/L10.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.BugInjection.L11.l11_buggy_violates_spec"
+      file: "lean/LlamaCppCodeCert/BugInjection/L11.lean"
+      sorry_count: 0
+    - declaration: "LlamaCppCodeCert.BugInjection.L12.l12_buggy_violates_spec"
+      file: "lean/LlamaCppCodeCert/BugInjection/L12.lean"
+      sorry_count: 0

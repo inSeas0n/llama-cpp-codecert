@@ -1,0 +1,45 @@
+{
+  "title": "LlamaCppCodeCert: Pure-Init Lean 4.37.0 & C++20 ASan/UBSan Real-Code Formal Verification Suite for ggml-org/llama.cpp",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-22",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) real-code formal verification and non-vacuity disproof suite targeting <code>ggml-org/llama.cpp</code> (pinned read-only at commit <code>5ceda6dfc410503d493fb303e9ddb72e0b4ef6f5</code>, MIT). As the first C++20 Hexa-Lingual T2 campaign and the first downstream consumer of <code>ConstellationCore v1.2.0</code> Pillar 6 (<code>ByteSec</code>) and Pillar 7 (<code>AbstractEqSat</code>), <code>LlamaCppCodeCert</code> formalizes twelve memory-safety and integer-overflow invariants (<code>L01</code>–<code>L12</code>) across GGUF binary parsing, GGML 4D tensor shapes, contiguous byte strides, quantization block divisibility, GGML-RPC region framing and DAG validation, vocabulary table bounds, and mmap alignment.</p><p>Across 24 Pure-<code>Init</code> Lean modules under <code>lean/</code> (23 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 58/58 Lake jobs), the campaign establishes <strong>89</strong> audited project-owned public theorems (<strong>59</strong> zero-axiom <code>[]</code>, <strong>30</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>) plus <strong>130</strong> vendored canon theorems (<strong>219</strong> public theorems total), <strong>32</strong> anonymous headline restatements with <strong>39</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> independent Lean 4 kernels (<code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>, <code>con-leche</code>, <code>con-ron</code>), <strong>12/12</strong> failing negative controls under <code>neg/</code>, <strong>144/144</strong> live C11+C++20 ASan+UBSan differential parity vectors (<code>r = 1.0</code>, 0 sanitizer errors, <code>zero_day_auto_embargo_triggered = false</code>), and <strong>12/12</strong> isolated <code>TemporaryDirectory()</code> CVE-reintroduction kills (<code>live_repo_unchanged = true</code>, including live UBSan crash on <code>L05</code> and live ASan heap-buffer-overflow crash on <code>L11</code>). Anti-Goodhart Dual TCB accounting places Tier-1 security specifications at <strong>0.4343%</strong> (27 / 6,217 project-owned code LOC; 4-strata disjoint sum 27 + 357 + 2,340 + 3,493 = 6,217 LOC, excluding 2,625 LOC vendored canon; 5-strata repo total 8,842 LOC, full-repo ratio 0.3054%; combined Tier-1 + Tier-2 manual audit surface 384 / 6,217 = 6.1766%).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI verification assistance from Gemini 4 Neon xHigh; all Lean proofs, disproofs, negative controls, C11+C++20 ASan+UBSan differential parity checks, isolated CVE-reintroduction runs, and 5-kernel replays were independently machine-verified. Not affiliated with, endorsed by, sponsored by, or officially connected to <code>ggml-org</code>, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Code is licensed MIT, data/witnesses CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "llama.cpp",
+    "GGUF",
+    "GGML",
+    "C++20",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "AddressSanitizer",
+    "UndefinedBehaviorSanitizer",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25484246",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/ggml-org/llama.cpp",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+--- a/src/llama-vocab.cpp
++++ b/src/llama-vocab.cpp
+@@ -3173,9 +3173,6 @@
+             throw std::runtime_error(format("invalid gguf type for %s", kv(LLM_KV_TOKENIZER_SCORES).c_str()));
+         }
+         const uint32_t n_scores = gguf_get_arr_n(ctx, score_idx);
+-        if (n_scores < n_tokens) {
+-            throw std::runtime_error("Index out of array bounds for scores (" + std::to_string(n_scores) + " < " + std::to_string(n_tokens) + ")\n");
+-        }
+         if (arr_type == GGUF_TYPE_INT32) {
+             iscores = (const int *) gguf_get_arr_data(ctx, score_idx);
+         } else {

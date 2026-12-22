@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "target": "ggml-org/llama.cpp",
+  "commit": "5ceda6dfc410503d493fb303e9ddb72e0b4ef6f5",
+  "compiler": "clang-c11+clang++-c++20-asan-ubsan",
+  "total_vectors": 144,
+  "passed": 144,
+  "failed": 0,
+  "asan_errors": 0,
+  "ubsan_errors": 0,
+  "zero_day_auto_embargo_triggered": false,
+  "pearson_r": 1,
+  "live_abi": {
+    "sizeof_gguf_tensor_info": 344,
+    "sizeof_gguf_kv": 88,
+    "ggml_type_count": 144,
+    "ggml_op_count": 101,
+    "ggml_op_custom": 93,
+    "gguf_type_count": 13
+  },
+  "invariants": {
+    "L01": {"passed": 12, "total": 12, "execution_mode": "live_gguf_init_from_callback"},
+    "L02": {"passed": 12, "total": 12, "execution_mode": "live_gguf_init_from_callback_key"},
+    "L03": {"passed": 12, "total": 12, "execution_mode": "live_gguf_reader_read_vector"},
+    "L04": {"passed": 12, "total": 12, "execution_mode": "live_gguf_init_from_callback_align_pad"},
+    "L05": {"passed": 12, "total": 12, "execution_mode": "live_gguf_init_from_callback_shape"},
+    "L06": {"passed": 12, "total": 12, "execution_mode": "live_gguf_and_rpc_tensor_nbytes"},
+    "L07": {"passed": 12, "total": 12, "execution_mode": "live_gguf_init_from_callback_quant_block"},
+    "L08": {"passed": 12, "total": 12, "execution_mode": "live_gguf_and_llama_tensor_weight"},
+    "L09": {"passed": 12, "total": 12, "execution_mode": "live_ggml_rpc_check_region_and_set_tensor"},
+    "L10": {"passed": 12, "total": 12, "execution_mode": "live_ggml_rpc_deserialize_tensors_and_check_node"},
+    "L11": {"passed": 12, "total": 12, "execution_mode": "live_llama_vocab_load_and_token_to_piece"},
+    "L12": {"passed": 12, "total": 12, "execution_mode": "live_llama_model_loader_mmap_and_load_data_range"}
+  },
+  "mismatches": []
+}
