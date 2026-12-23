@@ -3,6 +3,14 @@ message: "If you use LlamaCppCodeCert or its BugInjection disproof and C++20 ASa
 title: "LlamaCppCodeCert: Pure-Init Lean 4.37.0 & C++20 ASan/UBSan Real-Code Formal Verification Suite for ggml-org/llama.cpp"
 version: "1.0.0"
 date-released: "2026-12-22"
+doi: "10.5281/zenodo.25552920"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25552920"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25552919"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license:
   - "MIT"
   - "CC0-1.0"
