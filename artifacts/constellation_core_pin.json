@@ -4,7 +4,7 @@
   "source_repo": "https://github.com/inSeas0n/constellation-core",
   "source_commit": "4da048e4b9aade30df9ade5b5c3bcfc59030b6bd",
   "source_commit_short": "4da048e",
-  "concept_doi": "10.5281/zenodo.25484246",
+  "concept_doi": "10.5281/zenodo.25448872",
   "source_path": "dist/ConstellationCoreSingle.lean",
   "vendored_path": "lean/Vendor/ConstellationCoreSingle.lean",
   "sha256": "73ce6f76c2aa3388f3e88e86c69326afa222774b70e73c58a69a6f279854d42d",

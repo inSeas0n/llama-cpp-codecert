@@ -61,7 +61,7 @@ sources:
   - title: "ConstellationCore v1.2.0: Shared Pure-Init Lean 4 Verification Canon (ByteSec Pillar 6 + AbstractEqSat Pillar 7)"
     authors:
       - "Jordan D. Endres"
-    id: "https://doi.org/10.5281/zenodo.25484246"
+    id: "https://doi.org/10.5281/zenodo.25448872"
     type: "software"
     location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
     relationship: "builds-on"
@@ -70,7 +70,7 @@ sources:
     note: "Verbatim unmodified shared canon (146,088 B, 130 public canon theorems, SHA-256 73ce6f76c2aa3388f3e88e86c69326afa222774b70e73c58a69a6f279854d42d), excluded from the project-owned Tier-1 TCB denominator."
 
 related_formalizations:
-  - id: "https://doi.org/10.5281/zenodo.25484246"
+  - id: "https://doi.org/10.5281/zenodo.25448872"
     relationship: "builds-on"
     note: >-
       First downstream consumer of ConstellationCore v1.2.0 Pillar 6 (ConstellationCore.ByteSec)
